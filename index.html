@@ -3,119 +3,114 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Entregas - [Electronica Analogica]</title>
+  <title>Entregas - [NOMBRE DE LA MATERIA]</title>
   <style>
-    :root{--bg:#f7f8fb;--card:#ffffff;--accent:#2b7cff;--muted:#6b7280}
-    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#111}
-    .wrap{max-width:960px;margin:32px auto;padding:20px}
-    header{display:flex;align-items:center;gap:16px}
-    header h1{margin:0;font-size:1.4rem}
-    header p{margin:0;color:var(--muted)}
-    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);margin-top:18px}
-    .btn{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;background:var(--accent);color:#fff;font-weight:600}
-    .small{font-size:0.9rem;color:var(--muted)}
-    label{display:block;margin-top:8px}
-    input[type=text], input[type=email], textarea{width:100%;padding:8px;border:1px solid #e6e9ef;border-radius:8px;margin-top:6px}
-    .row{display:flex;gap:12px}
-    @media(max-width:640px){.row{flex-direction:column}}
-    footer{margin-top:18px;color:var(--muted);font-size:0.85rem}
+    body{font-family:Inter,system-ui,Arial;margin:0;background:#f6f7fb;color:#111}
+    .wrap{max-width:900px;margin:30px auto;padding:18px}
+    h1{margin:0 0 6px}
+    p.small{color:#6b7280;margin:6px 0 16px}
+    #list{background:#fff;padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+    ul{list-style:none;padding:0;margin:0}
+    li{padding:8px 0;border-bottom:1px solid #f0f1f6}
+    a{color:#0b66ff;text-decoration:none;font-weight:600}
+    .meta{display:block;color:#6b7280;font-size:0.9rem;margin-top:4px}
+    .muted{color:#6b7280;font-size:0.9rem}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div>
-        <h1 id="course-title">[Electronica Analogica]</h1>
-        <p id="teacher">Profesor: [ING. PUGA CASTAÑEDA]</p>
-      </div>
-    </header>
+    <h1 id="course-title">[NOMBRE DE LA MATERIA]</h1>
+    <p class="small" id="teacher">Profesor: [NOMBRE DEL PROFESOR]</p>
 
-    <div class="card" id="instructions">
-      <h2>Instrucciones</h2>
-      <p class="small">Esta página sirve para que los alumnos puedan ver las tareas y subir sus entregas. El botón "Subir (Dropbox)" abre un enlace de <strong>File Request</strong> de Dropbox — las entregas se guardan en tu carpeta privada de Dropbox y los alumnos no podrán ver ni modificar otras entregas.</p>
-      <p class="small"><strong>IMPORTANTE:</strong> Reemplaza la constante <code>DROPBOX_UPLOAD_URL</code> en el código por el enlace que te da Dropbox (ver pasos en el README dentro de la página).</p>
+    <div id="list">
+      <p class="muted">Cargando documentos…</p>
     </div>
 
-    <div class="card" id="assignments">
-      <h2>Listado de tareas</h2>
-      <ul id="assignment-list">
-        <!-- Ejemplos: borra o edita estas líneas desde el archivo index.html -->
-        <li><strong>Tarea 1.</strong> Reporte sobre tema X. Fecha entrega: 2025-10-05</li>
-        <li><strong>Tarea 2.</strong> Práctica de laboratorio. Fecha entrega: 2025-10-12</li>
-      </ul>
-      <p class="small">Para agregar/quitar tareas edita este archivo <code>index.html</code> en tu repositorio (solo tú, como propietario, podrás cambiarlo).</p>
-    </div>
-
-    <div class="card" id="upload">
-      <h2>Entregar tarea</h2>
-      <p class="small">Rellena tus datos y luego usa el botón <strong>Subir (Dropbox)</strong> para subir tu archivo. Si no tienes Dropbox, puedes usar la opción enviar por correo (adjunta el archivo manualmente).</p>
-
-      <form id="deliver-form" onsubmit="return false;">
-        <label>Nombre completo
-          <input type="text" id="student-name" placeholder="Ej: Juan Pérez" required>
-        </label>
-        <label>Correo (opcional)
-          <input type="email" id="student-email" placeholder="tu@correo.com">
-        </label>
-        <label>Descripción / Nombre del archivo sugerido
-          <input type="text" id="file-name" placeholder="Ej: JuanPerez_Tarea1.pdf">
-        </label>
-
-        <div style="margin-top:12px" class="row">
-          <button id="dropbox-btn" class="btn" type="button">Subir (Dropbox)</button>
-          <button id="mailto-btn" class="btn" type="button">Enviar por correo</button>
-        </div>
-      </form>
-
-      <p class="small" style="margin-top:12px">Si aún no creaste el enlace de <em>File Request</em> en Dropbox, sigue los pasos que te doy en las instrucciones de despliegue (abajo en este documento) y pega el enlace en la constante <code>DROPBOX_UPLOAD_URL</code> dentro del código.</p>
-    </div>
-
-    <div class="card" id="owner-notes">
-      <h2>Notas para el propietario (tú)</h2>
-      <ol>
-        <li>Reemplaza <code>[NOMBRE DE LA MATERIA]</code> y <code>[NOMBRE DEL PROFESOR]</code> en la cabecera.</li>
-        <li>Busca la constante <code>DROPBOX_UPLOAD_URL</code> en la parte inferior del archivo y pega tu enlace de "File Request" de Dropbox.</li>
-        <li>Sube este archivo como <code>index.html</code> a un repositorio en GitHub y habilita <em>GitHub Pages</em> para que cualquiera pueda abrir la página (ver pasos abajo).</li>
-      </ol>
-      <p class="small">Comentario técnico: esta página es estática (solo HTML/CSS/JS). Las entregas se reciben fuera de este sitio (ej. Dropbox), por eso las personas que visiten la página no podrán modificarla desde su navegador.</p>
-    </div>
-
-    <footer>
-      <p class="small">Creado automáticamente — edita el archivo <code>index.html</code> si quieres cambiar textos, fechas o el estilo.</p>
-    </footer>
+    <p class="small" style="margin-top:10px">Nota: los alumnos suben sus archivos a Dropbox (no pueden ver otros archivos). Si algo falla, revisa la consola del navegador.</p>
   </div>
 
-  <script>
-    // --- CONFIGURA AQUÍ EL ENLACE DE 'FILE REQUEST' DE DROPBOX ---
-    // Reemplaza el texto 'REEMPLAZA_AQUI' con tu enlace real de Dropbox (p. ej. https://www.dropbox.com/request/xxxxxxxx)
-    const DROPBOX_UPLOAD_URL = 'https://www.dropbox.com/request/UfJ4Iwe6UUTHaOtfgMgh';
-    const ADMIN_EMAIL = 'tu-correo@dominio.com'; // opcional, para el botón de correo
+<script>
+async function humanSize(bytes){
+  if(!bytes && bytes!==0) return '';
+  const thresh = 1024;
+  if(Math.abs(bytes) < thresh) return bytes + ' B';
+  const units = ['KB','MB','GB','TB'];
+  let u = -1;
+  do {
+    bytes /= thresh;
+    ++u;
+  } while(Math.abs(bytes) >= thresh && u < units.length-1);
+  return bytes.toFixed(1) + ' ' + units[u];
+}
 
-    document.getElementById('dropbox-btn').addEventListener('click', function(){
-      if(DROPBOX_UPLOAD_URL.includes('REEMPLAZA_AQUI')){
-        alert('Aún no configuraste el enlace de Dropbox. Entra al archivo index.html y reemplaza DROPBOX_UPLOAD_URL con tu enlace de File Request.');
-        return;
-      }
-      // sugerir nombre de archivo en un aviso (opcional):
-      const nombre = document.getElementById('student-name').value || 'SinNombre';
-      const sugerido = document.getElementById('file-name').value || `${nombre.replace(/\s+/g,'')}_entrega`;
-      // Abrimos el enlace de Dropbox en nueva pestaña para que el estudiante suba el archivo
-      window.open(DROPBOX_UPLOAD_URL, '_blank');
-      // Nota: no se envía automáticamente el archivo desde aquí; Dropbox gestiona la subida.
+async function loadList(){
+  const container = document.getElementById('list');
+  container.innerHTML = '<p class="muted">Cargando documentos…</p>';
+  try{
+    // En Netlify la función queda en /.netlify/functions/listDropbox
+    // Si usas otro host cambia la URL por la que exponga la función.
+    const res = await fetch('/.netlify/functions/listDropbox');
+    if(!res.ok){
+      const err = await res.text();
+      throw new Error(err || 'Error al obtener los documentos');
+    }
+    const items = await res.json();
+    if(!items || items.length === 0){
+      container.innerHTML = '<p class="muted">No hay documentos aún.</p>';
+      return;
+    }
+    const ul = document.createElement('ul');
+    items.forEach(it => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = it.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = it.name;
+      const meta = document.createElement('span');
+      meta.className = 'meta';
+      const size = it.size ? humanSize(it.size) : '';
+      meta.textContent = (it.client_modified ? new Date(it.client_modified).toLocaleString() + ' · ' : '') + (size || '');
+      li.appendChild(a);
+      li.appendChild(meta);
+      ul.appendChild(li);
     });
+    container.innerHTML = '';
+    container.appendChild(ul);
+  }catch(e){
+    console.error(e);
+    container.innerHTML = '<p class="muted">Error: '+(e.message||e)+'</p>';
+  }
+}
 
-    document.getElementById('mailto-btn').addEventListener('click', function(){
-      const nombre = encodeURIComponent(document.getElementById('student-name').value || 'SinNombre');
-      const correo = encodeURIComponent(document.getElementById('student-email').value || '');
-      const filehint = encodeURIComponent(document.getElementById('file-name').value || 'Nombre_de_archivo');
-      const subject = encodeURIComponent('Entrega de tarea - ' + (document.getElementById('course-title')?.innerText || 'Materia'));
-      const body = encodeURIComponent(`Nombre: ${nombre}%0ACorreo: ${correo}%0ASugerencia de nombre de archivo: ${filehint}%0A%0AAdjunta tu archivo en este correo antes de enviar.`);
-      if(!ADMIN_EMAIL || ADMIN_EMAIL.includes('tu-correo')){
-        alert('Aún no configuraste la variable ADMIN_EMAIL en el código. Edita el archivo index.html y establece tu correo para enviar por correo.');
-        return;
-      }
-      window.location.href = `mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`;
-    });
-  </script>
+loadList();
+</script>
+</body>
+</html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tareas - Electrónica Analógica</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background: #f9f9f9; color: #222; }
+    h1 { color: #0b66ff; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 10px 0; }
+    a { text-decoration: none; color: #0b66ff; font-weight: bold; }
+    a:hover { text-decoration: underline; }
+    .box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Tareas de la materia</h1>
+    <p>Haz clic en cada enlace para ver o descargar el documento.</p>
+    <ul>
+      <li><a href="Reporte de Laboratorio_ Diodo con Fuente CD JolasGt.pdf" target="_blank">Reporte de Laboratorio_ Diodo con Fuente CD </a></li>
+      <!-- Agrega más tareas aquí -->
+    </ul>
+  </div>
 </body>
 </html>
